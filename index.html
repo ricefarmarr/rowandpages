@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rowands page</title>
+<!-- Load Google Font Arimo -->
+<link href="https://fonts.googleapis.com/css2?family=Arimo&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Arimo', sans-serif;
+  background: #d0d0d0;
+  margin: 0;
+}
+div.r { text-align: center; }
+div.b {
+  background: #B3BCC6;
+  width: 600px;
+  border: 3px solid black;
+  padding: 30px;
+  margin: auto;
+}
+.navbar {
+  background: #6E99C9;
+  padding: 10px 0;
+}
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.navbar a {
+  color: white;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="r">
+  <h1>Rowands page</h1>
+</div>
+
+<div class="b">
+  <div class="navbar">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+
+  <h1 id="main-title">Home</h1>
+  <h2 id="sub-title">Welcome to my Website!</h2>
+  <div id="main-text">
+    <p>Hey there! Welcome to my website! I am Rowand, and I made this site
+    because I was bored and wanted to learn HTML for my grade.</p>
+    <p>I am still learning, so this website is going to be all about my day,
+    my games, and fun facts about me!</p> 
+       <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
+  </div>
+</div>
+
+<script>
+const title = document.getElementById("main-title");
+const subtitle = document.getElementById("sub-title");
+const text = document.getElementById("main-text");
+
+const pages = {
+  Home: {
+    sub: "Welcome to my Website!",
+    text: `
+      <p>Hey there! Welcome to my website! I am Rowand, and I made this site
+      because I was bored and wanted to learn HTML for my grade.</p>
+      <p>I am still learning, so this website is going to be all about my day,
+      my games, and fun facts about me!</p>
+      <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
+    `
+  },
+  News: {
+    sub: "Latest News",
+    text: `
+      <p>Here is where I will post news and updates about my day or projects.</p>
+      <h4>Unfinished Projects</h4>
+      <ul>
+      <li>testing5</li>
+      <li>Crimson Mark Assassination</li>
+      <li>T-Invasion</li>
+      <li>Baskihball</li>
+      </ul>
+      <h4>My Day</h4>
+      <ul>
+      <li>Today is a really boring day, nothing much happened so it's all boring. That's all.</li>
+      </ul>
+      <p>Check back later for more updates!</p>
+      <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
+    `
+  },
+  Games: {
+    sub: "My Games",
+    text: `<p>This section isn’t ready yet. Check back soon!</p>
+    <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>`
+  },
+  About: {
+    sub: "About Me",
+    text: `
+      <p>I know how to play the guitar and I love playing it whenever I can.</p>
+      <p>Before I learned the guitar, I used to have a kalimba, which was really fun too.</p>
+      <p>I am also very good at coding, especially in Lua and Scratch,
+      and I enjoy making small projects with them.</p>
+      <p>When it comes to games, I am really good at UNO and it is one of my favorites.</p>
+      <p>Outside of gaming, I also enjoy knitting and crocheting,
+      and I even have some electric skills that make me curious about how things work.</p>
+<ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
+    `
+  }
+};
+
+document.querySelectorAll(".navbar a").forEach(link => {
+  link.onclick = e => {
+    e.preventDefault();
+    let page = link.textContent;
+    title.textContent = page;
+    subtitle.textContent = pages[page].sub;
+    text.innerHTML = pages[page].text;
+  };
+});
+</script>
+
+</body>
+</html>
